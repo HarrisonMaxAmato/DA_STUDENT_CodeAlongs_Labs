@@ -27,6 +27,22 @@ SUBMIT
     challenge repo, inside your Module 1 folder. Paste its direct GitHub URL
     into the LMS.
 """
+import json
+DATAFILE = "/Users/Marcy_Student/DA_STUDENT_CodeAlongs_Labs/module-1-python-foundations/livelabs/solo-class-design-practice/community_tools.json"
+with open(DATA_FILE) as f:
+    stations = json.load(f)
+
+class CommunityTool:
+def __init__(self, name, needs_inspection, number_of_available_tools, number_of_tools):
+        self.name = name
+        self.needs_inspection = needs_inspection
+        self.number_of_available_tools = number_of_available_tools
+        self.quantity = number_of_tools
+        
+
+    def needs_restock(self):
+        return self.quantity < 5
+  # edit the filepath with the data
 
 # ===== Step 1: Read the Stakeholder Need =====
 # A new stakeholder need. Not the board-game or office-supply domain from

@@ -1,0 +1,62 @@
+[
+    {
+        "name": "Power Drill",
+        "needs_inspection": true,
+        "number_of_available_tools": 1,
+        "number_of_tools": 1
+    }
+    {
+        "name": "Hammer",
+        "needs_inspection": false,
+        "number_of_available_tools": 3,
+        "number_of_tools": 3
+    }
+    {
+        "name": "Screwdriver",
+        "needs_inspection": false,
+        "number_of_available_tools": 5,
+        "number_of_tools": 5
+    }
+    {
+        "name": "Wrench",
+        "needs_inspection": false,
+        "number_of_available_tools": 0,
+        "number_of_tools": 2
+    }
+    {
+        "name": "Pliers",
+        "needs_inspection": false,
+        "number_of_available_tools": 4,
+        "number_of_tools": 4
+    }
+    {
+        "name": "Tape Measure",
+        "needs_inspection": false,
+        "number_of_available_tools": 2,
+        "number_of_tools": 2
+    }
+    {
+        "name": "Circular Saw",
+        "needs_inspection": true,
+        "number_of_available_tools": 1,
+        "number_of_tools": 1
+    }
+    {
+        "name": "Level",
+        "needs_inspection": false,
+        "number_of_available_tools": 3,
+        "number_of_tools": 3
+    }
+    {
+        "name": "Chisel",
+        "needs_inspection": false,
+        "number_of_available_tools": 0,
+        "number_of_tools": 2
+    }
+    {
+        "name": "Power Saw",
+        "needs_inspection": true,
+        "number_of_available_tools": 6,
+        "number_of_tools": 6
+    }
+]
