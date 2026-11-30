@@ -239,14 +239,20 @@ print("cutoff", sessions_cutoff, "gives", count_long_bookings(signups, 4))
 # the steps after it can run.
 
 def log_signup(record, previous_member):
-    # TODO: pull the member name out of `record`
-    # TODO: print the previous member and this one on one line
-    # TODO: return this member's name\
-    pass
+        member, class_name, sessions = record.split(',')
+        #pull the member name out of `record` = seperated with split
+        print(f'Previous member: {previous_member} | This one: {member}')
+        # print the previous member and this one on one line = printed it
+        return member
+        # return this member's name
+    
 
 last_member = "nobody yet"
-# TODO: call log_signup on signups[0], then on signups[1], storing
-# what it returns back into last_member each time
+last_member = log_signup(signups[0], last_member)
+last_member = log_signup(signups[1], last_member)
+
+# TODO: call log_signup on signups[0], then on signups[1], storing = called log_signup , argument = signups[0]
+# comma last_member, returns it back into last_member each time
 
 last_seen = "nobody yet"
 
@@ -257,6 +263,7 @@ def log_signup_broken(record):
     return last_seen
 
 log_signup_broken(signups[2])
+
 
 # Your answer: I predicted that the print line would not wok because the variable last_seen is being assigned a new value within the function, which makes it a local variable therefore when the function tries to print last_seen before it has been assigned a value it raises an UnboundLocalError.
 #
@@ -306,16 +313,45 @@ log_signup_broken(signups[2])
 # Three function names. Everything else is yours.
 
 def sessions_in(record):
-    pass
+        member, class_name, sessions = record.split(",")
+        return int(sessions)
+# write sessions_in(record) = def sessions_in(record). pull sessions number = split.
+# return it = return int(sessions)
 
 
 def signups_for(records, member):
-    pass
+    category = []
+    for record in records:
+        member_name, class_name, sessions = record.split(",")
+        if member_name == member:
+            category.append(record)
+    return category
+        # created a new variable for an empty list, like the swim_only question, append brings them into the list 
+    
 
 def total_for(records, member):
+    x = signups_for(records, member)
+    # created a variable for the function I made above, that calls the other two
+    return total_sessions(x)
+    # returned a previous variable from another function and placed my argument as the new variable I created
+
+
     # This one should get its work done by calling the other two.
     pass
 
+list = []
+# makes an empty list that we are going to put information into
+for record in signups:
+    member_name, class_name, sessions = record.split(",")
+    if member_name not in list:
+        list.append(member_name)
+            #append will push it into the new list, since it's empty
+            # This is similar to the swim_only line of code
+# 
+
+for member in list:
+    print(f'{member} total sessions: {total_for(signups, member)}')
+# TODO: print a line per member
 
 
 # ===== Step 6: Run total_for() on Five Inputs Nobody Asked For, Then Judge Each Answer =====
@@ -341,19 +377,23 @@ def total_for(records, member):
 # No new functions. Call the ones you already have, on inputs nobody
 # asked for, and write a verdict beside each printed result.
 
-# TODO: an empty list
-total_for([], "anyone")
-# TODO: a list holding exactly one record
-total_for([signups[0]], "Nia")
-# TODO: a member name that is not in the file at all
-total_for(signups, "Marco")
-# TODO: a name that differs from a real member's only by capitalization
-total_for(signups, "nia")
-# TODO: then: do the per-member totals add up to the whole-file total?
-members = ["Nia", "Omar", "Tess", "Rafi", "Gwen"]
-total_sum = sum(total_for(signups, member) for member in members)
-print("per-member totals add up to:", total_sum)
-print("whole-file total is:", total_sessions(signups))
+print(total_for([], "Omar"))
+# empty list
+print(total_for(["Nia,Spin,6"], "Nia"))
+# list holding exactly one record
+print(total_for(signups, "Marco"))
+# member name not in file at all, marco
+print(total_for(signups, "nia"))
+# capitalization comparison
+print(signups_for([], "Omar"))
+# signups for on an empty list
+per_member_total = 0
+for member in list:
+   per_member_total += total_for(signups, member)
+print(f'per-member totals: {per_member_total} | lined up with total sessions : {total_sessions(signups)}')
+# shows the per member total and the total sessions we did in the first part
+
+
 # ----- Share Out: Day 3 -----
 # Last 15 minutes, back together as a class. Bring:
 #
